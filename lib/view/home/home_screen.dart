@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:modern_perfume_app/models/perfume_model.dart';
 import 'package:modern_perfume_app/resources/app_assets.dart';
 import 'package:modern_perfume_app/resources/app_colors.dart';
 import 'package:modern_perfume_app/resources/app_typography.dart';
+import 'package:modern_perfume_app/routes/app_routes.dart';
+import 'package:modern_perfume_app/view/detail/detail_screen.dart';
 import 'package:modern_perfume_app/view/home/widgets/heading_text.dart';
 import 'package:modern_perfume_app/view/home/widgets/large_tiles.dart';
 import 'package:modern_perfume_app/view/home/widgets/small_tiles.dart';
@@ -83,7 +86,13 @@ class HomeScreen extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
-                    return LargeTiles(perfumeModel: perfumeList[index]);
+                    return LargeTiles(
+                      perfumeModel: perfumeList[index],
+                      onTap: () => Get.toNamed(
+                        AppRoutes.detailScreen,
+                        arguments: perfumeList[index],
+                      ),
+                    );
                   },
                 ),
               ),
@@ -98,7 +107,12 @@ class HomeScreen extends StatelessWidget {
                 physics: BouncingScrollPhysics(),
                 itemBuilder: (context, index) {
                   return SmallTiles(
-                      perfumeModel: perfumeList.reversed.toList()[index]);
+                    perfumeModel: perfumeList.reversed.toList()[index],
+                    onTap: () => Get.toNamed(
+                      AppRoutes.detailScreen,
+                      arguments: perfumeList.reversed.toList()[index],
+                    ),
+                  );
                 },
               )
             ],
