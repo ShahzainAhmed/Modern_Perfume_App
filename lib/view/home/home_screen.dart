@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:modern_perfume_app/models/perfume_model.dart';
 import 'package:modern_perfume_app/resources/app_assets.dart';
+import 'package:modern_perfume_app/resources/app_colors.dart';
 import 'package:modern_perfume_app/resources/app_typography.dart';
 import 'package:modern_perfume_app/view/home/widgets/heading_text.dart';
 import 'package:modern_perfume_app/view/home/widgets/large_tiles.dart';
@@ -24,7 +25,34 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       child: Scaffold(
-        appBar: AppBar(leading: Icon(Icons.menu)),
+        appBar: AppBar(
+          leading: Icon(Icons.menu),
+          actions: [
+            Padding(
+              padding: EdgeInsets.only(right: 20.w),
+              child: Container(
+                height: 30.h,
+                width: 30.w,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(5.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.kBlackColor.withAlpha(30),
+                      offset: Offset(0, 5),
+                      blurRadius: 3,
+                      spreadRadius: 2,
+                    )
+                  ],
+                  color: AppColors.kTransparentColor,
+                  image: DecorationImage(
+                    image: AssetImage(AppAssets.profilePic),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
         body: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
