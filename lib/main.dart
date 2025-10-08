@@ -20,8 +20,11 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
           theme: ThemeData(
-              scaffoldBackgroundColor: AppColors.kWhiteColor,
-              appBarTheme: AppBarTheme(backgroundColor: AppColors.kWhiteColor)),
+              scaffoldBackgroundColor: AppColors.kTransparentColor,
+              appBarTheme: AppBarTheme(
+                backgroundColor: AppColors.kTransparentColor,
+                surfaceTintColor: AppColors.kTransparentColor,
+              )),
           getPages: AppPages.getPages,
           initialRoute: AppRoutes.homeScreen,
         );

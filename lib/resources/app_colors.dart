@@ -5,4 +5,5 @@ class AppColors {
   static const Color kGreyColor = Color(0xffbababa);
   static const Color kPrimaryColor = Color(0xffe9a842);
   static const Color kWhiteColor = Color(0xfffcfbfe);
+  static const Color kTransparentColor = Colors.transparent;
 }
