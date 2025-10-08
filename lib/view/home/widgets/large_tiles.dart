@@ -36,13 +36,15 @@ class LargeTiles extends StatelessWidget {
                 perfumeModel.image,
                 fit: BoxFit.cover,
               ),
+              SizedBox(height: 10.h),
               Text(
-                "CHANCE FRAICHE",
-                style: AppTypography.kExtraBold14
+                perfumeModel.title,
+                style: AppTypography.kExtraBold12
                     .copyWith(color: AppColors.kBlackColor),
               ),
+              SizedBox(height: 2.h),
               Text(
-                "PARFUM SPRAY - 3.4 FL. OZ",
+                perfumeModel.subTitle,
                 style:
                     AppTypography.kBold10.copyWith(color: AppColors.kGreyColor),
               )

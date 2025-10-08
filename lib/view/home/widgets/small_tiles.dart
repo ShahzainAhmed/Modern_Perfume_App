@@ -28,51 +28,54 @@ class SmallTiles extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
-                perfumeModel.image,
-                height: 70.h,
-                fit: BoxFit.cover,
-              ),
-            ],
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                "CHANCE FRAICHE",
-                style: AppTypography.kExtraBold14
-                    .copyWith(color: AppColors.kBlackColor),
-              ),
-              Text(
-                "PARFUM SPRAY - 3.4 FL. OZ",
-                style:
-                    AppTypography.kBold10.copyWith(color: AppColors.kGreyColor),
-              )
-            ],
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                "\$138",
-                style: AppTypography.kExtraBold14
-                    .copyWith(color: AppColors.kBlackColor),
-              ),
-              Text(
-                "PRIZE",
-                style: AppTypography.kBold12
-                    .copyWith(color: AppColors.kPrimaryColor),
-              )
-            ],
-          )
-        ],
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  perfumeModel.image,
+                  height: 70.h,
+                  fit: BoxFit.cover,
+                ),
+              ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  perfumeModel.title,
+                  style: AppTypography.kExtraBold14
+                      .copyWith(color: AppColors.kBlackColor),
+                ),
+                Text(
+                  perfumeModel.subTitle,
+                  style: AppTypography.kBold10
+                      .copyWith(color: AppColors.kGreyColor),
+                )
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "\$${perfumeModel.price}",
+                  style: AppTypography.kExtraBold14
+                      .copyWith(color: AppColors.kBlackColor),
+                ),
+                Text(
+                  "PRICE",
+                  style: AppTypography.kBold12
+                      .copyWith(color: AppColors.kPrimaryColor),
+                )
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

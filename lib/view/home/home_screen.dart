@@ -17,6 +17,10 @@ class HomeScreen extends StatelessWidget {
         image: DecorationImage(
           image: AssetImage(AppAssets.background),
           fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(
+            Colors.white.withAlpha(100),
+            BlendMode.lighten,
+          ),
         ),
       ),
       child: Scaffold(
