@@ -6,27 +6,17 @@ import 'package:modern_perfume_app/resources/app_assets.dart';
 import 'package:modern_perfume_app/resources/app_colors.dart';
 import 'package:modern_perfume_app/resources/app_typography.dart';
 import 'package:modern_perfume_app/routes/app_routes.dart';
-import 'package:modern_perfume_app/view/detail/detail_screen.dart';
 import 'package:modern_perfume_app/view/home/widgets/heading_text.dart';
 import 'package:modern_perfume_app/view/home/widgets/large_tiles.dart';
 import 'package:modern_perfume_app/view/home/widgets/small_tiles.dart';
+import 'package:modern_perfume_app/widgets/background_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(AppAssets.background),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withAlpha(100),
-            BlendMode.lighten,
-          ),
-        ),
-      ),
+    return BackgroundWidget(
       child: Scaffold(
         appBar: AppBar(
           leading: Icon(Icons.menu),
@@ -90,7 +80,10 @@ class HomeScreen extends StatelessWidget {
                       perfumeModel: perfumeList[index],
                       onTap: () => Get.toNamed(
                         AppRoutes.detailScreen,
-                        arguments: perfumeList[index],
+                        arguments: {
+                          'list': perfumeList, // the full list
+                          'initialIndex': index, // the tapped perfume index
+                        },
                       ),
                     );
                   },
@@ -106,11 +99,15 @@ class HomeScreen extends StatelessWidget {
                 scrollDirection: Axis.vertical,
                 physics: BouncingScrollPhysics(),
                 itemBuilder: (context, index) {
+                  final reversedList = perfumeList.reversed.toList();
                   return SmallTiles(
                     perfumeModel: perfumeList.reversed.toList()[index],
                     onTap: () => Get.toNamed(
                       AppRoutes.detailScreen,
-                      arguments: perfumeList.reversed.toList()[index],
+                      arguments: {
+                        'list': reversedList, // the full list
+                        'initialIndex': index,
+                      },
                     ),
                   );
                 },

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:modern_perfume_app/models/perfume_model.dart';
-import 'package:modern_perfume_app/resources/app_assets.dart';
 import 'package:modern_perfume_app/resources/app_colors.dart';
 import 'package:modern_perfume_app/resources/app_typography.dart';
 
@@ -35,10 +34,13 @@ class LargeTiles extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(
-                  height: 140,
-                  perfumeModel.image,
-                  fit: BoxFit.cover,
+                Hero(
+                  tag: perfumeModel.image,
+                  child: Image.asset(
+                    height: 140,
+                    perfumeModel.image,
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 SizedBox(height: 10.h),
                 Text(
@@ -49,8 +51,8 @@ class LargeTiles extends StatelessWidget {
                 SizedBox(height: 2.h),
                 Text(
                   perfumeModel.subTitle,
-                  style:
-                      AppTypography.kBold10.copyWith(color: AppColors.kGreyColor),
+                  style: AppTypography.kBold10
+                      .copyWith(color: AppColors.kGreyColor),
                 )
               ],
             ),
