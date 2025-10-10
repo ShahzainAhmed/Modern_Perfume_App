@@ -19,11 +19,11 @@ class SmallTiles extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 100.h,
+        height: 80.h,
         width: Get.width,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(16.r),
           boxShadow: [
             BoxShadow(
               color: AppColors.kBlackColor.withAlpha(50),
@@ -43,7 +43,7 @@ class SmallTiles extends StatelessWidget {
                 children: [
                   Image.asset(
                     perfumeModel.image,
-                    height: 70.h,
+                    height: 60.h,
                     fit: BoxFit.cover,
                   ),
                 ],

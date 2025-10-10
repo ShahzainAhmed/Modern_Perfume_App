@@ -81,7 +81,7 @@ class OnboardingScreen extends StatelessWidget {
                   duration: const Duration(milliseconds: 1200),
                   child: Bounce(
                     duration: const Duration(milliseconds: 200),
-                    onTap: () => Get.toNamed(AppRoutes.homeScreen),
+                    onTap: () => Get.offAllNamed(AppRoutes.homeScreen),
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 50.w),
                       child: Container(
