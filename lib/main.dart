@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
                 surfaceTintColor: AppColors.kTransparentColor,
               )),
           getPages: AppPages.getPages,
-          initialRoute: AppRoutes.onboardingScreen,
+          initialRoute: AppRoutes.splashScreen,
         );
       },
     );

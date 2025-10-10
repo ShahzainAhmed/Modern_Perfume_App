@@ -23,7 +23,7 @@ class OnboardingScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 FadeInDown(
-                  duration: const Duration(milliseconds: 800),
+                  duration: const Duration(milliseconds: 1000),
                   child: Image.asset(
                     AppAssets.appLogo,
                     height: 60.h,
@@ -62,7 +62,7 @@ class OnboardingScreen extends StatelessWidget {
                         bottom: 30,
                         right: 0,
                         left: 0,
-                        child: FadeInUp(
+                        child: FadeInDown(
                           duration: const Duration(milliseconds: 1300),
                           child: Text(
                             "Luxury begins with a fragrance",
