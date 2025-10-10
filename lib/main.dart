@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:modern_perfume_app/resources/app_colors.dart';
+import 'package:modern_perfume_app/resources/app_themes.dart';
 import 'package:modern_perfume_app/routes/app_pages.dart';
 import 'package:modern_perfume_app/routes/app_routes.dart';
 
@@ -19,15 +19,7 @@ class MyApp extends StatelessWidget {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
-          theme: ThemeData(
-              bottomSheetTheme: BottomSheetThemeData(
-                backgroundColor: AppColors.kTransparentColor,
-              ),
-              scaffoldBackgroundColor: AppColors.kTransparentColor,
-              appBarTheme: AppBarTheme(
-                backgroundColor: AppColors.kTransparentColor,
-                surfaceTintColor: AppColors.kTransparentColor,
-              )),
+          theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
           initialRoute: AppRoutes.splashScreen,
         );
