@@ -1,7 +1,27 @@
 ## Modern Perfume App
 
-Perfumes -> https://allurebeauty.pk/collections/calvin-klein-trending-landing-page/products/ck-euphoria-men-edt-100ml
+Structure of app by `tree lib/ -L 2`
 
-<p align="center">
-  <img width="1011" height="701" alt="App UI" src="https://github.com/user-attachments/assets/b1a61900-d6ab-459b-99c5-b1a0dba47646" />
-</p>
+```
+lib/
+├── main.dart
+├── models
+│   └── perfume_model.dart
+├── resources
+│   ├── app_assets.dart
+│   ├── app_colors.dart
+│   ├── app_constants.dart
+│   └── app_typography.dart
+├── routes
+│   ├── app_pages.dart
+│   └── app_routes.dart
+├── services
+│   └── notification_service.dart
+├── view
+│   ├── detail
+│   ├── home
+│   ├── onboarding
+│   └── splash
+└── widgets
+    └── background_widget.dart
+```
