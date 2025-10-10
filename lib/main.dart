@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Flutter Demo',
+          title: 'Modern Perfume App',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
           initialRoute: AppRoutes.splashScreen,
