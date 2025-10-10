@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:modern_perfume_app/resources/app_assets.dart';
+import 'package:modern_perfume_app/resources/app_colors.dart';
 
 class BackgroundWidget extends StatelessWidget {
   final Widget? child;
@@ -9,6 +10,7 @@ class BackgroundWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
+        color: AppColors.kWhiteColor,
         image: DecorationImage(
           image: AssetImage(AppAssets.background),
           fit: BoxFit.cover,

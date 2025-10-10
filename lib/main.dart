@@ -20,13 +20,16 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
           theme: ThemeData(
+              bottomSheetTheme: BottomSheetThemeData(
+                backgroundColor: AppColors.kTransparentColor,
+              ),
               scaffoldBackgroundColor: AppColors.kTransparentColor,
               appBarTheme: AppBarTheme(
                 backgroundColor: AppColors.kTransparentColor,
                 surfaceTintColor: AppColors.kTransparentColor,
               )),
           getPages: AppPages.getPages,
-          initialRoute: AppRoutes.homeScreen,
+          initialRoute: AppRoutes.onboardingScreen,
         );
       },
     );
